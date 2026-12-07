@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant B as Browser
+    participant A as CloudFront / ALB
+    participant V as visit Controller
+    participant VA as visit 内部 API 客户端适配器
+    participant C as core Internal Controller
+    participant DB as visit 自有数据库
+    B->>A: GET 访问记录
+    A->>V: 路由到 visit
+    V->>VA: 查询所需身份或护理上下文
+    VA->>C: HTTP /internal/v1/...
+    C-->>VA: 契约定义的 DTO
+    VA-->>V: 应用需要的数据
+    V->>DB: 读 visit 数据 / 按实现记审计
+    DB-->>V: 查询结果
+    V-->>B: JSON

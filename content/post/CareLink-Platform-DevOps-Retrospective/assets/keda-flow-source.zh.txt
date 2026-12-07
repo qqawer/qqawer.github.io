@@ -1,0 +1,11 @@
+flowchart LR
+    P[生产者 / 定时入口] -.本轮手工投递未覆盖.-> SNS[SNS]
+    T[操作者投递合成测试任务] --> SNS
+    SNS --> Q[专用 SQS]
+    Q -->|ReceiveMessage| W1[Worker A]
+    Q -->|ReceiveMessage| W2[Worker B]
+    W1 --> D[数据库结果 / 业务去重 / 消费记录]
+    W2 --> D
+    K[KEDA] -->|GetQueueAttributes| Q
+    K -.伸缩控制.-> W1
+    K -.伸缩控制.-> W2

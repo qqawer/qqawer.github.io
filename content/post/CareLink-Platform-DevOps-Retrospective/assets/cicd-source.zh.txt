@@ -1,0 +1,18 @@
+flowchart TD
+    G[PR / main 提交] --> CH[识别变更与可信成功基线]
+    CH --> B[后端：编译 / 测试 / SonarCloud / Trivy / 镜像]
+    CH --> F[前端：npm ci / lint / test / build]
+    CH --> S[Gitleaks / Helm检查 / Checkov]
+    B --> Gate[Quality gate]
+    F --> Gate
+    S --> Gate
+    Gate -->|main 发布条件满足| ECR[ECR：保存已验证镜像和 digest]
+    ECR --> M[完整 release manifest：四服务 + 前端]
+    M --> TR[成功 CI 触发 Deploy staging]
+    TR --> CB[OIDC 授权触发 VPC 内 CodeBuild]
+    CB --> HE[校验产物 / kubeconfig / Helm发布]
+    HE --> BE[core → report → visit与notification]
+    BE --> WK[独立 Worker 与 Ingress 核验]
+    WK --> SF[S3 前端发布 / CloudFront失效]
+    SF --> SM[版本 + 三角色登录 + 四服务读取]
+    SM --> Z[受控 ZAP 被动基线 / 保存报告]

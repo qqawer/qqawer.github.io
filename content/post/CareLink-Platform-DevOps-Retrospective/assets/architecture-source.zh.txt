@@ -1,0 +1,19 @@
+flowchart TB
+    U[用户浏览器] -->|HTTPS| CF[CloudFront / WAF]
+    CF -->|静态资源 / OAC| S3[私有 S3 / React]
+    CF -->|API / VPC origin| ALB[私有 ALB]
+    subgraph VPC[VPC / 新加坡 / 双 AZ]
+        ALB --> API
+        subgraph EKS[EKS / 两个 EC2 Worker Node]
+            API[四个 HTTP 服务 / 基线各 2 副本 / core / visit / report / notification / visit HPA 上限 3]
+            W[独立 report-worker / KEDA 0 到 2 副本]
+        end
+        API --> DB[RDS MySQL / 四个 schema]
+        W --> DB
+        API --> Redis[Redis / 共享 Session / Primary + Replica]
+        DB --> HA[Standby / 同步 HA]
+        DB --> RR[Read Replica / 异步 / 当时未接应用读流量]
+        API -.私网出站.-> NAT[本 AZ NAT / 双出口]
+    end
+    M[SNS / 专用 SQS / 失败送 DLQ] -->|Worker 拉取 SQS| W
+    K[KEDA 读取队列指标] -.控制副本数.-> W

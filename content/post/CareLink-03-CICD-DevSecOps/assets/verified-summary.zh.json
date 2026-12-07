@@ -1,0 +1,113 @@
+{
+  "article_review_date": "2026-11-11",
+  "code_commit": "24a9aa7009fe15b6dbdd0dc825419038f6cad97a",
+  "scope": "Historical controlled coursework tests, not a fresh cloud check or production SLA",
+  "images": {
+    "ha-outcomes.zh.png": "CareLink-HA-Pre-Evidence-20261015/01-outcomes.png",
+    "hpa70-cycle.zh.png": "CareLink-Visit-HPA-Cloud-Acceptance-20261020/isolated70/70-cycle.png",
+    "keda-per-pod.zh.png": "CareLink-KEDA-Cloud-Acceptance-20261018/parallel-worker-proof/per-pod-timeline.png",
+    "pitr-recovery.zh.png": "CareLink-PITR-Pre-Evidence-20261016/01-pitr-verified-recovery.png"
+  },
+  "ha": [
+    {
+      "scenario": "node",
+      "attempts": 834,
+      "successes": 793,
+      "success_rate_pct": 95.08393285371703,
+      "stable_read_recovery_seconds": 243.98779395897873,
+      "confirmation_seconds": 30,
+      "replacement_node_ready_seconds": 124.61825050006155,
+      "resource_recovery_observed_seconds": 234.71200175001286,
+      "manual_restoration_actions_count": 6,
+      "source": "CareLink-HA-Pre-Evidence-20261015/evidence/metrics-summary.json"
+    },
+    {
+      "scenario": "rds",
+      "attempts": 871,
+      "successes": 859,
+      "success_rate_pct": 98.62227324913893,
+      "stable_read_recovery_seconds": 19.99730341602117,
+      "confirmation_seconds": 30,
+      "replacement_node_ready_seconds": null,
+      "resource_recovery_observed_seconds": 364.4814896660391,
+      "manual_restoration_actions_count": 0,
+      "source": "CareLink-HA-Pre-Evidence-20261015/evidence/metrics-summary.json"
+    },
+    {
+      "scenario": "redis",
+      "attempts": 814,
+      "successes": 772,
+      "success_rate_pct": 94.84029484029483,
+      "stable_read_recovery_seconds": 43.99411470803898,
+      "confirmation_seconds": 30,
+      "replacement_node_ready_seconds": null,
+      "resource_recovery_observed_seconds": 24.633319417014718,
+      "manual_restoration_actions_count": 0,
+      "source": "CareLink-HA-Pre-Evidence-20261015/evidence/metrics-summary.json"
+    }
+  ],
+  "hpa": {
+    "target": 70,
+    "cpuRequest": "100m",
+    "automaticScaleUp3": true,
+    "ready3Observed": true,
+    "automaticScaleDown2": true,
+    "manualScaleToThree": false,
+    "mainBusinessReads": 1920,
+    "supplementalBusinessReads": 120,
+    "httpP95Ms": 241.464,
+    "failed": 0,
+    "dropped": 0,
+    "minimumReadyDuringFormalRun": 2,
+    "peakSharedNodeCpuPct": 40.9867218134715,
+    "peakSharedNodeMemoryPct": 73.73149796534183,
+    "failedPool3Attempt": {
+      "countedAsPass": false,
+      "launched": 570,
+      "failed": 84,
+      "dropped": 450,
+      "stopReasons": [
+        "consecutive_latency_windows"
+      ]
+    },
+    "limitations": "isolated synthetic stores/shared nodes; bounded CPU400m, pool10/minIdle1; no production throughput claim",
+    "p95_scope": "main run only; not pooled with supplemental reads",
+    "source": "CareLink-Visit-HPA-Cloud-Acceptance-20261020/isolated70/summary.json"
+  },
+  "keda": {
+    "status": "completed",
+    "agreed_cloud_rounds": 4,
+    "passed_cloud_rounds": 4,
+    "rounds": {
+      "fixed_worker": "passed",
+      "zero_one_zero": "passed",
+      "zero_two_zero": "passed with controlled 60s wait; both Pods handled tasks",
+      "interruption_recovery": "passed with controlled 120s wait; graceful and forced paths"
+    },
+    "active_standby": "deferred by user",
+    "separate_scope": [
+      "Scheduled Producer/Outbox end-to-end acceptance",
+      "Real AI output and production throughput"
+    ],
+    "normal_configuration_restored": true,
+    "source": "CareLink-KEDA-Cloud-Acceptance-20261018/four-round-closeout.json"
+  },
+  "pitr": {
+    "verified_recovery_seconds": 781.1,
+    "application_cutover_tested": false,
+    "source": "CareLink-PITR-Pre-Evidence-20261016/PITR实测说明.txt"
+  },
+  "delivery": {
+    "commit": "a260ed8fd3f024c94e2c255bc9a2c24fbc7d2154",
+    "ci_run": 38885227115,
+    "cd_run": 38886305278,
+    "start_utc": "2026-10-16T10:08:24Z",
+    "end_utc": "2026-10-16T10:25:33Z",
+    "elapsed_seconds": 1029,
+    "scope": "One observed release, not an average or speedup",
+    "sources": [
+      "CareLink-Internal-Review-20261017-v3/交付/素材/本次只读核验/github-live-check.json",
+      "CareLink-Release-Security-Audit-20261017/latest-staging-deployments.json"
+    ]
+  }
+}
